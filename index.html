@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Triop Archive</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JS FILES -->
+    <script defer src="js/triops.js"></script>
+    <script defer src="js/brawl.js"></script>
+</head>
+
+<body>
+
+    <!-- GLOBAL LOADING SCREEN -->
+    <div id="loading-screen">
+        <img src="images/starter.png" class="loading-triop" alt="Loading Triop">
+        <div class="loading-bar">
+            <div class="loading-fill"></div>
+        </div>
+        <p id="loading-tip">Loading The Triop Archive...</p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <nav>
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+            <a href="#extras">Extras</a>
+            <button class="btn brawl-btn" onclick="openBrawlMenu()">Brawl</button>
+        </nav>
+
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo">
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>The Triop Archive</h1>
+        <p>A digital vault containing every known triop species.</p>
+        <button class="btn" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+            View Gallery
+        </button>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+        <h2>Triop Gallery</h2>
+        <p class="section-subtitle">Tap a triop to view its details.</p>
+
+        <div id="triop-grid" class="triop-grid"></div>
+    </section>
+
+    <!-- DETAILS -->
+    <section id="details" class="section details-section">
+        <div id="details-card" class="details-card hidden">
+            <button class="details-close" onclick="clearSelectedTriop()">✕</button>
+
+            <img id="details-image" class="details-image" src="" alt="Triop">
+
+            <h3 id="details-name"></h3>
+            <p id="details-type" class="details-type"></p>
+            <p id="details-description"></p>
+
+            <div class="details-stats">
+                <div><span>Speed</span><span id="stat-speed"></span></div>
+                <div><span>Power</span><span id="stat-power"></span></div>
+                <div><span>Rarity</span><span id="stat-rarity"></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <h2>About The Archive</h2>
+        <p>
+            The Triop Archive is a curated collection of unique creatures created by Breh.
+            Each triop has its own world, traits, and mysteries waiting to be uncovered.
+        </p>
+    </section>
+
+    <!-- EXTRAS -->
+    <section id="extras" class="section">
+        <h2>Extras</h2>
+
+        <div class="extras-row">
+            <button class="btn" onclick="showRandomTriop()">Random Triop</button>
+        </div>
+
+        <p class="extras-note">
+            More features coming soon — filters, rarity sorting, evolution charts, and more.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <span>Made by Breh • The Triop Archive</span>
+    </footer>
+
+    <!-- BRAWL OVERLAY -->
+    <div id="brawl-overlay" class="brawl-overlay hidden">
+        <div class="brawl-panel">
+            <button class="brawl-close" onclick="closeBrawlMenu()">✕</button>
+
+            <!-- STEP 1: SELECT TRIOP -->
+            <div id="brawl-step-select">
+                <h2>Select Your Triop</h2>
+                <div id="brawl-triop-list" class="triop-grid"></div>
+            </div>
+
+            <!-- STEP 2: MODE SELECT -->
+            <div id="brawl-step-mode" class="hidden">
+                <h2>Choose Mode</h2>
+                <div class="brawl-mode-row">
+                    <button class="btn" onclick="startBotMatch()">
+                        <img src="images/botselect.png" class="mode-icon" alt="Bot">
+                        Bot Battle
+                    </button>
+                    <button class="btn" onclick="startPlayerSearch()">
+                        <img src="images/playerselect.png" class="mode-icon" alt="Player">
+                        Player Battle
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: LOADING -->
+            <div id="brawl-step-loading" class="hidden">
+                <h2 id="brawl-loading-title">Searching...</h2>
+                <div class="loading-bar">
+                    <div class="loading-fill"></div>
+                </div>
+                <p id="brawl-loading-text">Looking for an opponent…</p>
+                <button class="btn" onclick="cancelSearch()">Back</button>
+            </div>
+
+            <!-- STEP 4: BATTLE -->
+            <div id="brawl-step-battle" class="hidden">
+                <h2>Brawl</h2>
+                <div class="battle-row">
+                    <div class="battle-side">
+                        <h3 id="battle-your-name"></h3>
+                        <img id="battle-your-img" class="battle-img" src="" alt="">
+                        <div class="hp-bar"><div id="battle-your-hp" class="hp-fill"></div></div>
+                    </div>
+                    <div class="battle-side">
+                        <h3 id="battle-enemy-name"></h3>
+                        <img id="battle-enemy-img" class="battle-img" src="" alt="">
+                        <div class="hp-bar"><div id="battle-enemy-hp" class="hp-fill"></div></div>
+                    </div>
+                </div>
+                <div id="battle-actions" class="battle-actions"></div>
+                <p id="battle-log" class="battle-log"></p>
+                <button class="btn" onclick="endBattle()">Back to Brawl Menu</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
